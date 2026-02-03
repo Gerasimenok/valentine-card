@@ -30,7 +30,6 @@ const memeReactions = [
     "Точно в цель! 🎯",
     "Да ты снайпер! 🔫",
     "В самое сердце! 💘",
-    "Буллсай! 🎯",
     "Мастер клика! 🎮"
 ];
 
@@ -358,4 +357,5 @@ window.addEventListener('load', function () {
     }, 1000);
 
     imageSection.style.display = 'none';
+
 });
