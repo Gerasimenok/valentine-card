@@ -1,0 +1,281 @@
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(45deg, #ffafbd, #ffc3a0);
+  font-family: "Comic Neue", cursive;
+  overflow-y: auto;
+  position: relative;
+}
+
+.container {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  max-width: 700px;
+  position: relative;
+  z-index: 10;
+  border: 8px solid #ff6b8b;
+}
+
+h1 {
+  font-family: "Dancing Script", cursive;
+  color: #ff6b8b;
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.question {
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 2.5rem;
+  font-weight: bold;
+}
+
+.buttons {
+  position: relative;
+  margin: 2rem 0;
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn {
+  padding: 18px 40px;
+  font-size: 1.8rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Comic Neue", cursive;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.yes-btn {
+  background: linear-gradient(to right, #ff6b8b, #ff8e53);
+  color: white;
+  margin-right: 20px;
+}
+
+/* Кнопка НЕТ - МЕНЬШИЙ ШРИФТ */
+.no-btn {
+  background: linear-gradient(to right, #36d1dc, #5b86e5);
+  color: white;
+  position: fixed !important;
+  z-index: 1000;
+  width: 180px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  margin: 0;
+  pointer-events: auto;
+  font-size: 1.4rem !important;
+  font-weight: 600;
+  padding: 10px 25px;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Секция для изображений */
+.image-section {
+  margin: 2rem auto;
+  max-width: 90%;
+  display: none;
+}
+
+.image-section img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 5px solid #ff6b8b;
+  object-fit: cover;
+}
+
+.image-caption {
+  font-family: "Dancing Script", cursive;
+  font-size: 2rem;
+  color: #ff4081;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.hint {
+  font-size: 1.2rem;
+  color: #777;
+  font-style: italic;
+  margin-top: 1rem;
+  min-height: 30px;
+  transition: color 0.3s ease;
+}
+
+/* Анимация летающих сердечек на заднем плане */
+.hearts-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hearts-background::before,
+.hearts-background::after {
+  content: "\f004";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  color: rgba(255, 107, 139, 0.2);
+  font-size: 2rem;
+  animation: float 8s linear infinite;
+}
+
+.hearts-background::before {
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.hearts-background::after {
+  top: 70%;
+  right: 15%;
+  animation-delay: -4s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+  }
+}
+
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Новый стиль для мемных сообщений */
+.meme-message {
+  font-size: 1.6rem;
+  color: #ff4081;
+  font-weight: bold;
+  font-family: "Comic Neue", cursive;
+  margin-top: 10px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  border: 3px dashed #ff6b8b;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  z-index: 1001;
+  animation: floatUp 2s ease-out forwards;
+  max-width: 250px;
+  text-align: center;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -150%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -200%) scale(0.8);
+  }
+}
+
+/* Для мобильных устройств */
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .question {
+    font-size: 1.8rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 15px;
+    min-height: 150px;
+  }
+
+  .yes-btn {
+    margin-right: 0;
+    margin-bottom: 15px;
+    order: 2;
+    font-size: 1.6rem;
+    padding: 15px 30px;
+  }
+
+  .no-btn {
+    order: 1;
+    position: fixed !important;
+    width: 160px;
+    height: 60px;
+    font-size: 1.2rem !important;
+    padding: 8px 20px;
+  }
+
+  .image-section img {
+    max-height: 200px;
+  }
+
+  .image-caption {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-height: 700px) {
+  body {
+    align-items: flex-start;
+    padding: 20px 0;
+  }
+
+  .container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-height: 500px) {
+  .container {
+    transform: scale(0.9);
+  }
+}

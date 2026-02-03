@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Будь моей Валентинкой?</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Comic+Neue:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1><i class="fas fa-heart"></i> Привет!</h1>
+      <p class="question">Станешь моей Валентинкой?</p>
+
+      <div class="hearts-background"></div>
+
+      <div class="buttons">
+        <button id="yesBtn" class="btn yes-btn">
+          Конечно да! <i class="fas fa-heart"></i>
+        </button>
+        <button id="noBtn" class="btn no-btn">Ммм... нет</button>
+      </div>
+
+      <!-- Секция для картинки при ответе "Да" -->
+      <div id="imageSection" class="image-section">
+        <img id="celebrationImage" src="" alt="Праздничное изображение" />
+        <p id="imageCaption" class="image-caption"></p>
+      </div>
+
+      <p id="hint" class="hint">(Твое решение окончательное?)</p>
+
+      <!-- Конфетти-эффект -->
+      <canvas id="confettiCanvas"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
